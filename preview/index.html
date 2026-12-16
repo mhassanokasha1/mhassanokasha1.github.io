@@ -1131,6 +1131,12 @@ body.ar .supid code{letter-spacing:0}
  .crow b{white-space:normal;overflow:visible;text-overflow:clip;word-break:break-word;
   text-align:end;line-height:1.5;padding-top:1px}
 }
+
+/* support card on wide screens: text block left, QR anchored right */
+.supbody{justify-content:space-between}
+.supmain{flex:0 1 auto;max-width:600px}
+@media(min-width:900px){.supqr{margin-inline-start:auto}}
+.supbody{width:100%}
 </style>
 </head>
 <body class="dark" id="top">
