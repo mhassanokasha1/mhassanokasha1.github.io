@@ -1214,6 +1214,21 @@ body.cream .slink{color:#8c2f22}
 .spframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 @media (min-width:761px){.splayer{max-width:860px;margin-left:auto;margin-right:auto}}
 .song.on{border-color:var(--g1)}
+/* ---------------- daily benefit card ---------------- */
+.benefit{margin:26px 0 0}
+.bcard{padding:17px 18px 15px;border-radius:16px;background:var(--glass3);border:1px solid var(--grid)}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 11px}
+.blabel{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--g1)}
+.bnext{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:1px solid var(--grid);background:transparent;color:var(--fg);font-family:var(--mono);font-size:11px;letter-spacing:.04em;cursor:pointer;transition:border-color .2s,color .2s}
+.bnext:hover{border-color:var(--g1);color:var(--g1)}
+.btext{margin:0 0 9px;font-size:15.5px;line-height:1.9}
+.btext[dir=rtl]{line-height:2.05;font-size:16.5px}
+.bref{margin:0;font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--mut)}
+.bref[dir=rtl]{letter-spacing:0;font-size:12px}
+body.cream .bcard{background:#fffefb;border:1px solid var(--hair);box-shadow:inset 0 1px 0 #fff,0 12px 26px -22px rgba(70,48,34,.6)}
+body.cream .blabel{color:#8c2f22}
+body.cream .bnext{border-color:var(--hair)}
+@media (max-width:560px){.bcard{padding:15px 15px 13px}.btext{font-size:15px}.btext[dir=rtl]{font-size:16px}}
 body.cream .splayer{background:#fffefb;border:1px solid var(--hair);box-shadow:inset 0 1px 0 #fff,0 10px 22px -18px rgba(70,48,34,.55)}
 body.cream .spyt{color:#8c2f22}
 </style>
@@ -1516,6 +1531,17 @@ body.cream .spyt{color:#8c2f22}
     </div>
   </section>
 
+  <section class="benefit" id="benefit">
+    <div class="bcard">
+      <div class="bhead">
+        <span class="blabel" data-en="Daily benefit" data-ar="فائدة اليوم">Daily benefit</span>
+        <button class="bnext" id="bNext" type="button"><span data-en="Another benefit" data-ar="فائدة تانية">Another benefit</span> <span aria-hidden="true">&#8250;</span></button>
+      </div>
+      <p class="btext" id="bText"></p>
+      <p class="bref" id="bRef"></p>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="sec"><span class="snum">06</span><h2 data-en="Contact" data-ar="تواصل">Contact</h2></div>
     <p class="clede" data-en="For warehouse work, content, a book, a product or a song, send a message and I will answer." data-ar="لشغل مخازن، محتوى، كتاب، منتج أو أغنية، ابعت رسالة وهرد عليك.">For warehouse work, content, a book, a product or a song, send a message and I will answer.</p>
@@ -1591,6 +1617,7 @@ body.cream .spyt{color:#8c2f22}
   </div>
   <div class="foot"><span data-en="© 2026 Mohammed Okasha" data-ar="© 2026 محمد عكاشة">© 2026 Mohammed Okasha</span></div>
 </div>
+<script>window.OK_BENEFITS = [{"ar": "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى", "en": "Actions are judged by intentions, and every person gets what he intended.", "ref_ar": "رواه البخاري (1) ومسلم (1907)", "ref_en": "Bukhari 1 · Muslim 1907"}, {"ar": "من كان يؤمن بالله واليوم الآخر فليقل خيرا أو ليصمت", "en": "Whoever believes in Allah and the Last Day, let him say something good or stay silent.", "ref_ar": "رواه البخاري (6018) ومسلم (47)", "ref_en": "Bukhari 6018 · Muslim 47"}, {"ar": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه", "en": "None of you truly believes until he loves for his brother what he loves for himself.", "ref_ar": "رواه البخاري (13) ومسلم (45)", "ref_en": "Bukhari 13 · Muslim 45"}, {"ar": "المسلم من سلم المسلمون من لسانه ويده", "en": "The Muslim is the one from whose tongue and hand the Muslims are safe.", "ref_ar": "رواه البخاري (10) ومسلم (40)", "ref_en": "Bukhari 10 · Muslim 40"}, {"ar": "الكلمة الطيبة صدقة", "en": "A good word is charity.", "ref_ar": "رواه البخاري (2989) ومسلم (1009)", "ref_en": "Bukhari 2989 · Muslim 1009"}, {"ar": "ما نقصت صدقة من مال", "en": "Charity does not decrease wealth.", "ref_ar": "رواه مسلم (2588)", "ref_en": "Muslim 2588"}, {"ar": "الطهور شطر الإيمان، والحمد لله تملأ الميزان", "en": "Cleanliness is half of faith, and alhamdulillah fills the scale.", "ref_ar": "رواه مسلم (223)", "ref_en": "Muslim 223"}, {"ar": "كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم", "en": "Two words, light on the tongue, heavy on the scale, dear to the Most Merciful: subhan Allahi wa bihamdihi, subhan Allahi al-azim.", "ref_ar": "رواه البخاري (6406) ومسلم (2694)", "ref_en": "Bukhari 6406 · Muslim 2694"}, {"ar": "أحب الكلام إلى الله أربع: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر", "en": "The words dearest to Allah are four: subhan Allah, alhamdulillah, la ilaha illa Allah, and Allahu akbar.", "ref_ar": "رواه مسلم (2137)", "ref_en": "Muslim 2137"}, {"ar": "خيركم من تعلم القرآن وعلمه", "en": "The best of you are those who learn the Qur’an and teach it.", "ref_ar": "رواه البخاري (5027)", "ref_en": "Bukhari 5027"}, {"ar": "من سلك طريقا يلتمس فيه علما سهل الله له به طريقا إلى الجنة", "en": "Whoever takes a path seeking knowledge, Allah makes easy for him a path to Paradise.", "ref_ar": "رواه مسلم (2699)", "ref_en": "Muslim 2699"}, {"ar": "الساعي على الأرملة والمسكين كالمجاهد في سبيل الله", "en": "The one who cares for a widow and the poor is like a fighter in the way of Allah.", "ref_ar": "رواه البخاري (5353) ومسلم (2982)", "ref_en": "Bukhari 5353 · Muslim 2982"}, {"ar": "اليد العليا خير من اليد السفلى", "en": "The upper hand is better than the lower hand.", "ref_ar": "رواه البخاري (1429) ومسلم (1033)", "ref_en": "Bukhari 1429 · Muslim 1033"}, {"ar": "من غشنا فليس منا", "en": "Whoever cheats us is not one of us.", "ref_ar": "رواه مسلم (101)", "ref_en": "Muslim 101"}, {"ar": "كلكم راع وكلكم مسؤول عن رعيته", "en": "Each of you is a shepherd, and each of you is responsible for his flock.", "ref_ar": "رواه البخاري (893) ومسلم (1829)", "ref_en": "Bukhari 893 · Muslim 1829"}, {"ar": "لا تحقرن من المعروف شيئا ولو أن تلقى أخاك بوجه طلق", "en": "Do not belittle any good deed, even meeting your brother with a cheerful face.", "ref_ar": "رواه مسلم (2626)", "ref_en": "Muslim 2626"}, {"ar": "من لا يشكر الناس لا يشكر الله", "en": "Whoever does not thank people does not thank Allah.", "ref_ar": "رواه الترمذي (1954) وأبو داود (4811)", "ref_en": "Tirmidhi 1954 · Abu Dawud 4811"}];</script>
 <script>/* Mohammed Okasha — portfolio (Liquid Glass, one layout, two colour themes) */
 (function () {
   var html = document.documentElement;
@@ -1685,10 +1712,7 @@ body.cream .spyt{color:#8c2f22}
     if (sendBtn && !sendBtn.disabled) sendBtn.textContent = TXT[lang].send;
     try { localStorage.setItem("ok-lang", lang); } catch (e) {}
     if (typeof renderClock === "function") renderClock();
-    if (typeof renderWisdom === "function") renderWisdom();
-    if (typeof setVoiceCopy === "function") setVoiceCopy(lang);
-    if (typeof setPlace === "function" && typeof currentPlace !== "undefined" && currentPlace) setPlace(currentPlace.en, currentPlace.ar);
-    if (typeof QI === "number" && typeof QDONE !== "undefined" && !QDONE && typeof renderQuiz === "function") renderQuiz();
+    if (typeof renderBenefit === "function") renderBenefit();
   }
 
   var savedLang = "en";
@@ -1698,6 +1722,46 @@ body.cream .spyt{color:#8c2f22}
   langBtn.addEventListener("click", function () {
     applyLang(html.lang === "ar" ? "en" : "ar");
   });
+
+  /* ---------------- daily benefit: fixed by the Cairo date, never random ---------------- */
+  var BENEFITS = window.OK_BENEFITS || [];
+  var bText = document.getElementById("bText");
+  var bRef = document.getElementById("bRef");
+  var bNext = document.getElementById("bNext");
+  var bIdx = null;
+
+  function cairoDayNumber() {
+    try {
+      var s = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
+      var t = Date.parse(s + "T00:00:00Z");
+      if (!isNaN(t)) return Math.floor(t / 86400000);
+    } catch (e) {}
+    return Math.floor(Date.now() / 86400000);
+  }
+
+  function renderBenefit() {
+    if (!bText || !BENEFITS.length) return;
+    if (bIdx === null) bIdx = cairoDayNumber() % BENEFITS.length;
+    var it = BENEFITS[((bIdx % BENEFITS.length) + BENEFITS.length) % BENEFITS.length];
+    var ar = html.lang === "ar";
+    bText.textContent = ar ? it.ar : it.en;
+    bText.dir = ar ? "rtl" : "ltr";
+    bText.lang = ar ? "ar" : "en";
+    bRef.textContent = ar ? it.ref_ar : it.ref_en;
+    bRef.dir = ar ? "rtl" : "ltr";
+  }
+
+  renderBenefit();
+
+  if (bNext) {
+    bNext.addEventListener("click", function () {
+      if (!BENEFITS.length) return;
+      bIdx = (bIdx === null ? cairoDayNumber() : bIdx) + 1;
+      renderBenefit();
+    });
+  }
 
   /* ---------------- colour themes: dark -> light -> cream ---------------- */
   var themeBtn = document.getElementById("themeBtn");
