@@ -1869,12 +1869,9 @@ body.sheetopen{overflow:hidden}
       var name=val(qn), phone=val(qp), need=val(qd);
       if(!name || !need){ qm.textContent = ar ? "اكتب اسمك واللي محتاجه الأول." : "Please write your name and what you need."; return; }
       var subj = ar ? "طلب عرض سعر — " + name : "Price quote request — " + name;
-      var body = (ar ? "الاسم: " : "Name: ") + name + "
-" +
-                 (ar ? "التليفون: " : "Phone: ") + (phone || "-") + "
-" +
-                 (ar ? "المطلوب: " : "Needed: ") + need + "
-" +
+      var body = (ar ? "الاسم: " : "Name: ") + name + "\n" +
+                 (ar ? "التليفون: " : "Phone: ") + (phone || "-") + "\n" +
+                 (ar ? "المطلوب: " : "Needed: ") + need + "\n" +
                  (ar ? "الصفحة: " : "Page: ") + location.href;
       window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
       qm.textContent = ar ? "فاتح الإيميل — دوس إرسال." : "Your mail app is opening — press send.";
