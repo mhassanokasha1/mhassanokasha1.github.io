@@ -1262,6 +1262,12 @@ body.cream .spyt{color:#8c2f22}
 .qrbox img{border-radius:10px;background:#fff;padding:6px}
 .qrbox .qrt b{display:block;font-size:11px;margin-bottom:4px}
 .qrbox .qrt p{font-size:9.5px;opacity:.75;margin:0 0 8px;line-height:1.7}
+.hvisits{font-size:10px;opacity:.7;margin:6px 0 0;letter-spacing:.02em}
+.hvisits b,.hvisits span#visitsNum{font-weight:700;opacity:1}
+.vbox{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.vbox div{flex:1;min-width:120px;padding:12px;border-radius:14px;background:var(--glass2);border:1px solid var(--tint);text-align:center}
+.vbox b{display:block;font-size:20px;line-height:1.2}
+.vbox span{font-size:9.5px;opacity:.7}
 </style>
 
 <meta property="og:type" content="website">
@@ -1325,7 +1331,7 @@ body.cream .spyt{color:#8c2f22}
       <h1><em data-c="hero.name" data-en="Mohammed Okasha" data-ar="محمد عكاشة">Mohammed Okasha</em></h1>
       <p data-c="hero.sub" class="hsub" data-en="Warehouse, operations &amp; systems officer · Content creator" data-ar="مسؤول مخازن وتشغيل وأنظمة · صانع محتوى">Warehouse, operations &amp; systems officer · Content creator</p>
       <p data-c="hero.lede" class="lede" data-en="Warehouse, operations and systems officer by day, content creator by night." data-ar="مسؤول مخازن وتشغيل وأنظمة بالنهار، وصانع محتوى بالليل.">Warehouse, operations and systems officer by day, content creator by night.</p>
-      <p class="hstats"><a href="#channels"><b data-stat="channels">8</b> <span data-en="channels" data-ar="قنوات">channels</span></a><i>&middot;</i><a href="#channels"><b data-stat="videos">202</b> <span data-en="videos" data-ar="فيديو">videos</span></a><i>&middot;</i><a href="#books"><b>6</b> <span data-en="books" data-ar="كتب">books</span></a></p>
+      <p class="hvisits" id="visits" hidden><span id="visitsNum">—</span> <span data-en="visits" data-ar="زيارة للموقع">زيارة للموقع</span></p><p class="hstats"><a href="#channels"><b data-stat="channels">8</b> <span data-en="channels" data-ar="قنوات">channels</span></a><i>&middot;</i><a href="#channels"><b data-stat="videos">202</b> <span data-en="videos" data-ar="فيديو">videos</span></a><i>&middot;</i><a href="#books"><b>6</b> <span data-en="books" data-ar="كتب">books</span></a></p>
       <div class="hbtns"><button class="jbtn" id="pwaBtn" type="button" hidden>ثبّت الموقع</button><a class="jbtn" href="#services" data-en="See my work" data-ar="شوف شغلي">See my work</a><a class="jbtn dlcv" href="cv.pdf" download data-en="Download CV (PDF)" data-ar="حمّل السيرة PDF">حمّل السيرة PDF</a><a class="obtn" href="#contact" data-en="Contact me" data-ar="كلّمني">Contact me</a></div>
     </div>
   </section>
@@ -1609,7 +1615,7 @@ body.cream .spyt{color:#8c2f22}
 <a data-c-href="contact.2.link" class="crow" href="https://wa.me/201285567676" target="_blank" rel="noopener"><span data-en="Phone" data-ar="التليفون">Phone</span><b data-c="contact.2.value" dir="ltr" data-en="+20 128 556 7676" data-ar="+20 128 556 7676">+20 128 556 7676</b></a>
 
 
-<div class="crow"><span data-en="Languages" data-ar="اللغات">Languages</span><b data-c="contact.langs" data-en="Arabic · English" data-ar="عربي · إنجليزي">Arabic · English</b></div><div class="qrbox" id="qrbox"><img src="qr.png" alt="QR كود لصفحة البورتفوليو" loading="lazy" width="150" height="150"><div class="qrt"><b>الكود ده بيفتح البورتفوليو</b><p>امسحه بكاميرا الموبايل، أو حمّله وحطه في الكارت أو السيرة.</p><a class="jbtn" href="qr.png" download="mohammed-okasha-qr.png">حمّل الـQR</a></div></div>
+<div class="crow"><span data-en="Languages" data-ar="اللغات">Languages</span><b data-c="contact.langs" data-en="Arabic · English" data-ar="عربي · إنجليزي">Arabic · English</b></div><div class="vbox" id="vbox" hidden><div><b id="vTotal">—</b><span data-en="total visits" data-ar="إجمالي الزيارات">إجمالي الزيارات</span></div><div><b id="vPage">—</b><span data-en="visits to this page" data-ar="زيارات الصفحة دي">زيارات الصفحة دي</span></div></div><div class="qrbox" id="qrbox"><img src="qr.png" alt="QR كود لصفحة البورتفوليو" loading="lazy" width="150" height="150"><div class="qrt"><b>الكود ده بيفتح البورتفوليو</b><p>امسحه بكاميرا الموبايل، أو حمّله وحطه في الكارت أو السيرة.</p><a class="jbtn" href="qr.png" download="mohammed-okasha-qr.png">حمّل الـQR</a></div></div>
       </div>
 
   <form class="form" id="contactForm" novalidate>
@@ -2213,6 +2219,30 @@ body.cream .spyt{color:#8c2f22}
   btn.addEventListener('click', function(){
     if(deferred){ deferred.prompt(); deferred=null; btn.hidden=true; return; }
     alert('من سفاري: دوس زر المشاركة (المربع اللي فيه سهم) ثم «إضافة إلى الشاشة الرئيسية».');
+  });
+})();
+</script>
+<!-- visitor-counter -->
+<script>
+(function(){
+  var GC = "https://mhassanokasha.goatcounter.com/counter/";
+  var path = encodeURIComponent(location.pathname);
+  function get(u){ return fetch(u,{cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ return j && j.count ? j.count : null; }).catch(function(){ return null; }); }
+  Promise.all([get(GC+"TOTAL.json"), get(GC+path+".json")]).then(function(res){
+    var total=res[0], page=res[1];
+    if(total){
+      var v=document.getElementById("visits"), n=document.getElementById("visitsNum");
+      if(v&&n){ n.textContent=Number(total).toLocaleString("ar-EG"); v.hidden=false; }
+    }
+    if(total||page){
+      var box=document.getElementById("vbox");
+      if(box){
+        var t=document.getElementById("vTotal"), p=document.getElementById("vPage");
+        if(t&&total) t.textContent=Number(total).toLocaleString("ar-EG");
+        if(p&&page) p.textContent=Number(page).toLocaleString("ar-EG");
+        if(total||page) box.hidden=false;
+      }
+    }
   });
 })();
 </script>
