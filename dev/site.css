@@ -1328,5 +1328,7 @@ body.brand .sec{margin:26px 0 10px}
 body.brand .blist,body.brand .sgrid,body.brand .chlist{max-width:100%}
 .dcontact b{unicode-bidi:plaintext;direction:ltr;display:block;text-align:start}
 body.brand .cv{display:none}
+body.brand details:has(> summary[data-ar*="السيرة كاملة"]){display:none}
+body.brand .about details{display:none}
 body.brand .hcopy .cv,body.brand .about .cv{display:none}
 
