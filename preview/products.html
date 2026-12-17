@@ -1301,12 +1301,12 @@ body.dark .psearch input{background:rgba(255,255,255,.08)}
 .sheet{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
 .sheetbg{position:absolute;inset:0;background:rgba(12,10,8,.55)}
-.sheetcard{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#fffdf8;border-radius:22px 22px 0 0;padding:14px 16px 22px;box-shadow:0 -20px 50px -20px rgba(0,0,0,.5)}
+.sheetcard{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fffdf8;border-radius:22px 22px 0 0;padding:14px 16px calc(30px + env(safe-area-inset-bottom,0px));box-shadow:0 -20px 50px -20px rgba(0,0,0,.5)}
 body.dark .sheetcard{background:#15151f}
 @media(min-width:700px){.sheet{align-items:center}.sheetcard{border-radius:22px;max-height:88vh}}
 .shx{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(120,120,150,.3);background:rgba(255,255,255,.75);font-size:20px;line-height:1;font-weight:700;color:#10121f;z-index:2;font-family:var(--head)}
 .shimg{background:#fff;border-radius:16px;padding:10px;display:flex;align-items:center;justify-content:center;margin:6px 0 12px}
-.shimg img{width:100%;max-width:260px;height:auto;max-height:42vh;object-fit:contain;display:block}
+.shimg img{width:100%;max-width:260px;height:auto;max-height:30vh;object-fit:contain;display:block}
 .shgal{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .shgal::-webkit-scrollbar{display:none}
 .shth{flex:0 0 auto;width:62px;height:62px;border-radius:10px;border:1px solid var(--hair,rgba(120,120,150,.3));background:#fff;padding:2px;cursor:pointer}
@@ -1316,7 +1316,7 @@ body.dark .sheetcard{background:#15151f}
 .shmeta span{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--tint);border:1px solid rgba(120,120,150,.22)}
 .shcode{font-size:12.5px;color:var(--muted);margin:0 0 10px;font-weight:700}
 .shdesc{font-size:13.5px;line-height:1.8;margin:0 0 6px;white-space:pre-line}
-.shmore{font-family:var(--head);font-size:13px;font-weight:800;background:none;border:0;padding:4px 0 10px;color:var(--g1,#8c2f22);text-decoration:underline;cursor:pointer}
+.shmore{display:block;font-family:var(--head);font-size:13px;font-weight:800;background:none;border:0;margin:8px 0 10px;padding:4px 0;color:var(--g1,#8c2f22);text-decoration:underline;cursor:pointer}
 .shbuy{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .shbuy a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;font-family:var(--head);font-size:15px;font-weight:800;text-decoration:none;border:1px solid transparent}
 .buywa{background:linear-gradient(135deg,var(--g1,#8c2f22),var(--g2,#b9762f));color:var(--btntext,#fff)}
@@ -1635,13 +1635,13 @@ body.sheetopen{overflow:hidden}
     <h2 id="shname"></h2>
     <div class="shmeta"><span id="shsec"></span><span id="shbrand" hidden></span></div>
     <p class="shcode" id="shcode"></p>
-    <p class="shdesc" id="shdesc"></p>
-    <button class="shmore" id="shmore" type="button" hidden></button>
     <div class="shbuy">
       <a id="shwa" class="buywa" href="#" target="_blank" rel="noopener"><span data-en="Buy on WhatsApp" data-ar="اشتري على واتساب">Buy on WhatsApp</span></a>
       <a id="shmail" class="buymail" href="#"><span data-en="Email" data-ar="إيميل">Email</span></a>
     </div>
     <p class="shnote" data-en="No prices on this page. Send me the product and I answer with the price and what is in stock." data-ar="مفيش أسعار على الصفحة. ابعتلي اسم المنتج وأنا أرد عليك بالسعر والمتاح.">No prices on this page. Send me the product and I answer with the price and what is in stock.</p>
+    <p class="shdesc" id="shdesc"></p>
+    <button class="shmore" id="shmore" type="button" hidden></button>
   </div>
 </div>
 
