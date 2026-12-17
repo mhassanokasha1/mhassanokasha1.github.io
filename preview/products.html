@@ -1719,6 +1719,26 @@ body.sheetopen{overflow:hidden}
   applyLang(saved === "ar" ? "ar" : "en");
   langBtn.addEventListener("click", function () { applyLang(html.lang === "ar" ? "en" : "ar"); });
 
+  /* ---- deep links: ?p=<product code>, ?c=<category>, ?q=<search text> ---- */
+  var params = new URLSearchParams(location.search);
+  var pcode = params.get("p"), pcat = params.get("c"), ptext = params.get("q");
+  if (pcat) {
+    var target = null;
+    for (var ci = 0; ci < chipEls.length; ci++) {
+      if (chipEls[ci].getAttribute("data-k") === pcat) { target = chipEls[ci]; break; }
+    }
+    if (target) target.click();
+  }
+  if (ptext) { q.value = ptext; curQ = norm(ptext); apply(); }
+  if (pcode) {
+    var hit = null;
+    for (var cj = 0; cj < cards.length; cj++) {
+      if (cards[cj].getAttribute("data-code") === pcode) { hit = cards[cj]; break; }
+    }
+    if (hit) { openSheet(hit); }
+    else if (!ptext && !pcat) { q.value = pcode; curQ = norm(pcode); apply(); }
+  }
+
   var THEMES = ["dark", "light", "cream"];  function applyTheme(t) {
     if (THEMES.indexOf(t) < 0) t = "cream";
     body.classList.remove("dark", "light", "cream");
