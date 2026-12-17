@@ -1256,6 +1256,18 @@ body.cream .bnext{border-color:var(--hair)}
 @media (max-width:560px){.bcard{padding:15px 15px 13px}.btext{font-size:15px}.btext[dir=rtl]{font-size:16px}}
 body.cream .splayer{background:#fffefb;border:1px solid var(--hair);box-shadow:inset 0 1px 0 #fff,0 10px 22px -18px rgba(70,48,34,.55)}
 body.cream .spyt{color:#8c2f22}
+
+/* ---------- small-screen fit: hero copy stays inside the page ---------- */
+.hsub{max-width:100%;overflow-wrap:break-word}
+body.ar .hsub{letter-spacing:0}
+@media(max-width:600px){
+  .hcopy{max-width:100%;padding-inline:2px}
+  .hcopy .lede{font-size:15px;line-height:1.75;max-width:100%;padding-inline:2px;overflow-wrap:break-word}
+  body.ar .hcopy .lede{font-size:15px}
+}
+@media(max-width:360px){
+  .hcopy .lede,body.ar .hcopy .lede{font-size:14px;line-height:1.8}
+}
 </style><style>@media(max-width:430px){body.cream .sec{margin-top:18px}body.cream .aboutgrid{margin-top:6px}}.shbtn{display:inline-block;margin-inline-start:8px;font-size:7.5px;padding:2px 8px;border-radius:99px;border:1px solid currentColor;opacity:.75;cursor:pointer;font-family:var(--mono);letter-spacing:.04em}
 .shbtn:hover{opacity:1}
 .qrbox{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px;border-radius:16px;background:var(--glass2);border:1px solid var(--tint)}
@@ -1329,7 +1341,6 @@ body.cream .spyt{color:#8c2f22}
     </div>
     <div class="hcopy">
       <h1><em data-c="hero.name" data-en="Mohammed Okasha" data-ar="محمد عكاشة">Mohammed Okasha</em></h1>
-      <p data-c="hero.sub" class="hsub" data-en="Warehouse, operations &amp; systems officer · Content creator" data-ar="مسؤول مخازن وتشغيل وأنظمة · صانع محتوى">Warehouse, operations &amp; systems officer · Content creator</p>
       <p data-c="hero.lede" class="lede" data-en="Warehouse, operations and systems officer by day, content creator by night." data-ar="مسؤول مخازن وتشغيل وأنظمة بالنهار، وصانع محتوى بالليل.">Warehouse, operations and systems officer by day, content creator by night.</p>
       <p class="hvisits" id="visits" hidden><span id="visitsNum">—</span> <span data-en="visits" data-ar="زيارة للموقع">زيارة للموقع</span></p><p class="hstats"><a href="#channels"><b>8</b> <span data-en="channels" data-ar="قنوات">channels</span></a><i>&middot;</i><a href="#channels"><b data-stat="videos">202</b> <span data-en="videos" data-ar="فيديو">videos</span></a><i>&middot;</i><a href="#books"><b>6</b> <span data-en="books" data-ar="كتب">books</span></a></p>
       <div class="hbtns"><button class="jbtn" id="pwaBtn" type="button" hidden>ثبّت الموقع</button><a class="jbtn" href="#services" data-en="See my work" data-ar="شوف شغلي">See my work</a><a class="jbtn dlcv" href="cv.pdf" download data-en="Download CV (PDF)" data-ar="حمّل السيرة PDF">حمّل السيرة PDF</a><a class="obtn" href="#contact" data-en="Contact me" data-ar="كلّمني">Contact me</a></div>
