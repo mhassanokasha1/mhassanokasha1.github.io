@@ -1745,7 +1745,7 @@ body.sheetopen{overflow:hidden}
     if (descLoading) { setTimeout(function () { loadDesc(cb); }, 120); return; }
     descLoading = true;
     var s = document.createElement("script");
-    s.src = "products/desc.js";
+    s.src = "products/desc.js?v=289309";
     s.onload = function () { descMap = window.PDESC || {}; descLoading = false; cb(); };
     s.onerror = function () { descMap = {}; descLoading = false; cb(); };
     document.head.appendChild(s);
@@ -1769,7 +1769,7 @@ body.sheetopen{overflow:hidden}
       var b = document.createElement("button");
       b.type = "button"; b.className = "shth";
       var im = document.createElement("img");
-      im.src = "products/img/" + code + "-" + i + ".webp";
+      im.src = "products/" + code + "-" + i + ".webp";
       im.loading = "lazy"; im.alt = name + " " + (i + 1);
       im.onerror = function () { var p = this.parentNode; if (p && p.parentNode) p.parentNode.removeChild(p); };
       b.appendChild(im);
