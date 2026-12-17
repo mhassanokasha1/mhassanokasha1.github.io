@@ -1307,10 +1307,16 @@ body.dark .sheetcard{background:#15151f}
 .shx{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(120,120,150,.3);background:rgba(255,255,255,.75);font-size:20px;line-height:1;font-weight:700;color:#10121f;z-index:2;font-family:var(--head)}
 .shimg{background:#fff;border-radius:16px;padding:10px;display:flex;align-items:center;justify-content:center;margin:6px 0 12px}
 .shimg img{width:100%;max-width:260px;height:auto;max-height:42vh;object-fit:contain;display:block}
+.shgal{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.shgal::-webkit-scrollbar{display:none}
+.shth{flex:0 0 auto;width:62px;height:62px;border-radius:10px;border:1px solid var(--hair,rgba(120,120,150,.3));background:#fff;padding:2px;cursor:pointer}
+.shth img{width:100%;height:100%;object-fit:contain;display:block}
 .sheetcard h2{font-size:19px;line-height:1.35;margin:0 0 8px;font-weight:800}
 .shmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .shmeta span{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--tint);border:1px solid rgba(120,120,150,.22)}
-.shcode{font-size:12.5px;color:var(--muted);margin:0 0 12px;font-weight:700}
+.shcode{font-size:12.5px;color:var(--muted);margin:0 0 10px;font-weight:700}
+.shdesc{font-size:13.5px;line-height:1.8;margin:0 0 6px;white-space:pre-line}
+.shmore{font-family:var(--head);font-size:13px;font-weight:800;background:none;border:0;padding:4px 0 10px;color:var(--g1,#8c2f22);text-decoration:underline;cursor:pointer}
 .shbuy{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .shbuy a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;font-family:var(--head);font-size:15px;font-weight:800;text-decoration:none;border:1px solid transparent}
 .buywa{background:linear-gradient(135deg,var(--g1,#8c2f22),var(--g2,#b9762f));color:var(--btntext,#fff)}
@@ -1625,9 +1631,12 @@ body.sheetopen{overflow:hidden}
   <div class="sheetcard" role="dialog" aria-modal="true" aria-labelledby="shname">
     <button class="shx" type="button" data-close="1" aria-label="Close">&#215;</button>
     <div class="shimg"><img id="shimg" alt=""></div>
+    <div class="shgal" id="shgal"></div>
     <h2 id="shname"></h2>
     <div class="shmeta"><span id="shsec"></span><span id="shbrand" hidden></span></div>
     <p class="shcode" id="shcode"></p>
+    <p class="shdesc" id="shdesc"></p>
+    <button class="shmore" id="shmore" type="button" hidden></button>
     <div class="shbuy">
       <a id="shwa" class="buywa" href="#" target="_blank" rel="noopener"><span data-en="Buy on WhatsApp" data-ar="اشتري على واتساب">Buy on WhatsApp</span></a>
       <a id="shmail" class="buymail" href="#"><span data-en="Email" data-ar="إيميل">Email</span></a>
@@ -1727,6 +1736,47 @@ body.sheetopen{overflow:hidden}
   var shImg = document.getElementById("shimg"), shName = document.getElementById("shname");
   var shSec = document.getElementById("shsec"), shBrand = document.getElementById("shbrand");
   var shCode = document.getElementById("shcode"), shWa = document.getElementById("shwa"), shMail = document.getElementById("shmail");
+  var shDesc = document.getElementById("shdesc"), shMore = document.getElementById("shmore");
+  var shGal = document.getElementById("shgal");
+  var fullDesc = "", descOpen = false, descMap = null, descLoading = false;
+
+  function loadDesc(cb) {
+    if (descMap) { cb(); return; }
+    if (descLoading) { setTimeout(function () { loadDesc(cb); }, 120); return; }
+    descLoading = true;
+    var s = document.createElement("script");
+    s.src = "products/desc.js";
+    s.onload = function () { descMap = window.PDESC || {}; descLoading = false; cb(); };
+    s.onerror = function () { descMap = {}; descLoading = false; cb(); };
+    document.head.appendChild(s);
+  }
+
+  function fillDesc(code, name) {
+    var e = descMap && descMap[code];
+    var ar = html.lang === "ar";
+    if (!e) return;
+    fullDesc = (e.d || "").trim();
+    descOpen = false;
+    if (fullDesc) {
+      shDesc.hidden = false;
+      shDesc.textContent = fullDesc.length > 380 ? fullDesc.slice(0, 380).replace(/\s+$/, "") + "…" : fullDesc;
+      shMore.hidden = fullDesc.length <= 380;
+      shMore.textContent = ar ? "اقرأ المزيد" : "Read more";
+    }
+    var n = e.g || 0;
+    shGal.innerHTML = "";
+    for (var i = 1; i <= n; i++) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "shth";
+      var im = document.createElement("img");
+      im.src = "products/img/" + code + "-" + i + ".webp";
+      im.loading = "lazy"; im.alt = name + " " + (i + 1);
+      im.onerror = function () { var p = this.parentNode; if (p && p.parentNode) p.parentNode.removeChild(p); };
+      b.appendChild(im);
+      b.onclick = function () { var src = this.firstChild && this.firstChild.src; if (src) shImg.src = src; };
+      shGal.appendChild(b);
+    }
+  }
   var WA = "https://wa.me/201285567676?text=";
   var MAIL = "mhassan.okasha@gmail.com";
   var lastFocus = null;
@@ -1747,6 +1797,13 @@ body.sheetopen{overflow:hidden}
     if (brand) { shBrand.hidden = false; shBrand.textContent = (ar ? "ماركة: " : "Brand: ") + brand; }
     else { shBrand.hidden = true; shBrand.textContent = ""; }
     shCode.textContent = (ar ? "كود المنتج: " : "Product code: ") + code;
+    fullDesc = "";
+    descOpen = false;
+    shDesc.hidden = true;
+    shDesc.textContent = "";
+    shMore.hidden = true;
+    shGal.innerHTML = "";
+    loadDesc(function () { fillDesc(code, name); });
     var msg = ar
       ? "السلام عليكم محمد، عايز أستفسر عن: " + name + " — كود " + code + " — قسم " + sec + "."
       : "Hello Mohammed, I would like to ask about: " + name + " — code " + code + " — " + sec + " section.";
@@ -1775,6 +1832,12 @@ body.sheetopen{overflow:hidden}
   });
   sheet.addEventListener("click", function (e) {
     if (e.target.hasAttribute && e.target.hasAttribute("data-close")) closeSheet();
+  });
+  shMore.addEventListener("click", function () {
+    var ar = html.lang === "ar";
+    descOpen = !descOpen;
+    shDesc.textContent = descOpen ? fullDesc : fullDesc.slice(0, 380).replace(/\s+$/, "") + "…";
+    shMore.textContent = descOpen ? (ar ? "اقرأ أقل" : "Read less") : (ar ? "اقرأ المزيد" : "Read more");
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !sheet.hidden) closeSheet();
