@@ -1325,8 +1325,16 @@ body.dark .sheetcard{background:#15151f}
 .sheetcard .shbuy a.buymail{background:rgba(120,120,150,.14);border:1px solid var(--hair,rgba(120,120,150,.3));color:var(--ink,#241a14)}
 .shnote{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.6}
 body.sheetopen{overflow:hidden}
+.quote{margin:26px 0 10px;padding:16px;border-radius:18px;background:var(--glass2);border:1px solid var(--tint)}
+.quote h2{font-size:15px;margin:0 0 4px}
+.quote .qsub{font-size:10px;opacity:.75;margin:0 0 12px;line-height:1.7}
+.quote .qrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.quote input,.quote textarea{flex:1;min-width:140px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--hair,rgba(120,120,150,.3));background:var(--panel,#fff);color:var(--ink,#241a14);font:inherit;font-size:12px}
+.quote textarea{resize:vertical;margin-bottom:10px}
+.quote .qbtns{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.quote .qbtns button{border:0;border-radius:12px;padding:11px 18px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.quote .qmsg{font-size:10px;opacity:.8}
 </style>
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="محمد عكاشة">
 <meta property="og:locale" content="ar_EG">
@@ -1341,6 +1349,8 @@ body.sheetopen{overflow:hidden}
 <meta name="twitter:title" content="المنتجات — محمد عكاشة">
 <meta name="twitter:description" content="٢٤٩ منتج في ٩ أقسام: إضاءة، مايكات، حوامل، جيمبال وأدوات صناعة المحتوى.">
 <meta name="twitter:image" content="https://mhassanokasha1.github.io/preview/og-v2.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body class="cream">
 <script>try{var _t=localStorage.getItem("ok-theme");if(_t==="dark"||_t==="light"||_t==="cream"){document.body.classList.remove("dark","light","cream");document.body.classList.add(_t);}}catch(e){}</script>
@@ -1636,6 +1646,20 @@ body.sheetopen{overflow:hidden}
   </div>
   <p class="pempty" id="empty" hidden data-en="Nothing matches that search." data-ar="مفيش حاجة مطابقة للبحث ده.">Nothing matches that search.</p>
 
+  <section class="quote" id="quote">
+    <h2 data-en="Ask for a price quote" data-ar="اطلب عرض سعر">اطلب عرض سعر</h2>
+    <p class="qsub" data-en="Write what you need and I will reply with the price and what is in stock." data-ar="اكتب اللي محتاجه وأنا أرد عليك بالسعر والمتاح.">Write what you need and I will reply with the price and what is in stock.</p>
+    <div class="qrow">
+      <input id="qname" type="text" autocomplete="name" data-ph-en="Your name" data-ph-ar="اسمك" placeholder="اسمك">
+      <input id="qphone" type="tel" inputmode="tel" autocomplete="tel" data-ph-en="Phone or WhatsApp" data-ph-ar="تليفون أو واتساب" placeholder="تليفون أو واتساب">
+    </div>
+    <textarea id="qneed" rows="3" data-ph-en="What do you need? (product, quantity, city)" data-ph-ar="محتاج إيه؟ (المنتج، الكمية، المدينة)" placeholder="محتاج إيه؟ (المنتج، الكمية، المدينة)"></textarea>
+    <div class="qbtns">
+      <button id="qsend" class="buywa" type="button" data-en="Send the request" data-ar="ابعت الطلب">ابعت الطلب</button>
+      <span id="qmsg" class="qmsg"></span>
+    </div>
+  </section>
+
   <div class="pfoot">
     <a href="index.html#contact" data-en="Ask for a list or an order" data-ar="اطلب قائمة أو أوردر">Ask for a list or an order</a>
   </div>
@@ -1653,6 +1677,7 @@ body.sheetopen{overflow:hidden}
     <div class="shbuy">
       <a id="shwa" class="buywa" href="#" target="_blank" rel="noopener"><span data-en="Buy on WhatsApp" data-ar="اشتري على واتساب">Buy on WhatsApp</span></a>
       <a id="shmail" class="buymail" href="#"><span data-en="Email" data-ar="إيميل">Email</span></a>
+      <a id="shshare" class="buymail" href="#" target="_blank" rel="noopener"><span data-en="Share on WhatsApp" data-ar="شارك على واتساب">Share on WhatsApp</span></a>
     </div>
     <p class="shnote" data-en="No prices on this page. Send me the product and I answer with the price and what is in stock." data-ar="مفيش أسعار على الصفحة. ابعتلي اسم المنتج وأنا أرد عليك بالسعر والمتاح.">No prices on this page. Send me the product and I answer with the price and what is in stock.</p>
     <p class="shdesc" id="shdesc"></p>
@@ -1750,7 +1775,7 @@ body.sheetopen{overflow:hidden}
   var sheet = document.getElementById("sheet");
   var shImg = document.getElementById("shimg"), shName = document.getElementById("shname");
   var shSec = document.getElementById("shsec"), shBrand = document.getElementById("shbrand");
-  var shCode = document.getElementById("shcode"), shWa = document.getElementById("shwa"), shMail = document.getElementById("shmail");
+  var shCode = document.getElementById("shcode"), shWa = document.getElementById("shwa"), shMail = document.getElementById("shmail"), shShare = document.getElementById("shshare");
   var shDesc = document.getElementById("shdesc"), shMore = document.getElementById("shmore");
   var shGal = document.getElementById("shgal");
   var fullDesc = "", descOpen = false, descMap = null, descLoading = false;
@@ -1793,7 +1818,7 @@ body.sheetopen{overflow:hidden}
     }
   }
   var WA = "https://wa.me/201285567676?text=";
-  var MAIL = "mhassan.okasha@gmail.com";
+  var MAIL = ["mhassan","okasha"].join(".") + "@" + ["gmail","com"].join(".");
   var lastFocus = null;
 
   function openSheet(card) {
@@ -1825,10 +1850,36 @@ body.sheetopen{overflow:hidden}
     var subj = ar ? "استفسار عن " + name : "Product enquiry — " + name;
     shWa.href = WA + encodeURIComponent(msg);
     shMail.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(msg);
+    if (shShare) {
+      var shareUrl = location.origin + location.pathname + "?p=" + encodeURIComponent(code);
+      shShare.href = "https://wa.me/?text=" + encodeURIComponent(name + " — " + shareUrl);
+    }
     lastFocus = card;
     sheet.hidden = false;
     body.classList.add("sheetopen");
   }
+
+  /* ---- price quote form ---- */
+  (function(){
+    var qs=document.getElementById("qsend"); if(!qs) return;
+    var qn=document.getElementById("qname"), qp=document.getElementById("qphone"), qd=document.getElementById("qneed"), qm=document.getElementById("qmsg");
+    function val(el){ return (el && el.value || "").trim(); }
+    qs.addEventListener("click", function(){
+      var ar = html.lang === "ar";
+      var name=val(qn), phone=val(qp), need=val(qd);
+      if(!name || !need){ qm.textContent = ar ? "اكتب اسمك واللي محتاجه الأول." : "Please write your name and what you need."; return; }
+      var subj = ar ? "طلب عرض سعر — " + name : "Price quote request — " + name;
+      var body = (ar ? "الاسم: " : "Name: ") + name + "
+" +
+                 (ar ? "التليفون: " : "Phone: ") + (phone || "-") + "
+" +
+                 (ar ? "المطلوب: " : "Needed: ") + need + "
+" +
+                 (ar ? "الصفحة: " : "Page: ") + location.href;
+      window.location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+      qm.textContent = ar ? "فاتح الإيميل — دوس إرسال." : "Your mail app is opening — press send.";
+    });
+  })();
 
   function closeSheet() {
     sheet.hidden = true;
