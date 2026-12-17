@@ -141,6 +141,7 @@ h1 em{display:block;font-style:normal;background:linear-gradient(96deg,var(--g1)
 .get{font-size:8.5px;line-height:1.55;padding:7px 9px;border-radius:8px;border-inline-start:2px solid var(--g1);background:var(--tint)}
 .pwrap{position:relative;margin-top:8px}
 .pscroll{max-height:290px;overflow:hidden;padding-inline-end:11px}
+@media(max-width:560px){.pscroll{max-height:none;overflow:visible;padding-inline-end:0}}
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .pitem{display:flex;flex-direction:column;gap:4px;min-width:0}
 .pitem .pp{aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 18px -12px rgba(20,20,60,.8)}
@@ -219,6 +220,9 @@ h1 em{display:block;font-style:normal;background:linear-gradient(96deg,var(--g1)
  .svc.open .pscroll{max-height:340px}
  .pitem b{font-size:9px}.pitem small{font-size:7.5px}
  .chlist,.blist{grid-template-columns:1fr 1fr;gap:10px}
+  .chlist>:last-child:nth-child(odd),.blist>:last-child:nth-child(odd){grid-column:1/-1}
+  .svcgrid{grid-auto-flow:dense}
+  .svc.open{grid-column:1/-1}
  .chrow,.brow{padding:10px 12px;border-radius:15px}
  .cht b{font-size:10.5px}.cht small{font-size:8px}
  .bt b{font-size:10px}.bt small{font-size:8px}
@@ -502,6 +506,7 @@ body.dark .dfoot,body.dark .phint,body.dark .more,body.dark .lbl{color:#a9c3b6}
 .erow small{font-size:7.5px;color:var(--muted);line-height:1.4}
 @media(min-width:900px){
  .aboutgrid{grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .aboutgrid .cvmore{grid-column:1/-1}
  .abmain{grid-column:1/-1}
  .absum{font-size:13px;line-height:1.78}
  .skills{grid-template-columns:repeat(3,1fr);gap:10px}
