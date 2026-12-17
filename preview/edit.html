@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تعديل البورتفوليو — محمد عكاشة</title>
+<style>
+:root{--bg:#f7f4ec;--card:#fff;--ink:#20222b;--mut:#6b6f7d;--line:#e2dccd;--acc:#8c2f22;--ok:#1f7a4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;padding:14px 12px 90px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:17px;margin:22px 0 8px}
+p.sub{margin:0 0 14px;color:var(--mut);font-size:14px}
+.top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+.status{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mut);margin-bottom:12px}
+.status.err{color:#a11;border-color:#e6b8b0}
+.status.ok{color:var(--ok);border-color:#bfe0cd}
+#search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;margin-bottom:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+details>summary{cursor:pointer;padding:13px 14px;font-weight:700;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary:before{content:"▾ ";color:var(--acc)}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:10px 14px 14px}
+.f{margin:0 0 14px}
+.f label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.f .hint{font-size:12px;color:var(--mut);font-weight:400}
+.f input,.f textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fdfcf8}
+.f textarea{min-height:88px;resize:vertical}
+.f .en{margin-top:6px}
+.f input[dir=ltr],.f textarea[dir=ltr]{text-align:left}
+.f .lbl-en{font-size:11px;color:var(--mut);display:block;margin:2px 0 0 2px}
+.f.changed label:after{content:" ●";color:var(--acc)}
+.f.changed input,.f.changed textarea{border-color:var(--acc);background:#fff}
+.f img{max-width:100%;border-radius:10px;margin-top:6px;border:1px solid var(--line);display:block}
+#out{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:18px}
+#json{width:100%;min-height:130px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fdfcf8}
+ol.steps{padding-inline-start:20px;margin:8px 0 14px}
+ol.steps li{margin-bottom:8px}
+.bar{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.bar b{font-size:14px}
+a.link{color:var(--acc);word-break:break-all}
+.small{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<h1>تعديل البورتفوليو</h1>
+<p class="sub">غيّر اللي تحبه، وبعدين اضغط «جهّز المحتوى» واحفظ من جيت هاب في خطوتين.</p>
+<div class="top">
+  <a class="btn ghost" href="./">الموقع</a>
+  <button class="btn ghost" id="reload">رجّع المحتوى المنشور</button>
+</div>
+<div class="status" id="status">بحمّل المحتوى…</div>
+<input id="search" type="search" placeholder="دوّر على كلمة… (مثال: كتاب، أغنية، إيميل)">
+
+<details open>
+  <summary>طريقة الحفظ (٤ خطوات)</summary>
+  <div class="body">
+    <ol class="steps">
+      <li>عدّل اللي تحبه هنا. التعديلات بتتحفظ على جهازك لوحدها، فمش هتضيع لو قفلت الصفحة.</li>
+      <li>اضغط <b>جهّز المحتوى</b> تحت، وبعدين <b>انسخ المحتوى</b>.</li>
+      <li>اضغط <b>افتح صفحة الحفظ في جيت هاب</b> — هيفتح ملف <code>content.json</code> على حسابك (لازم تكون عامل دخول).</li>
+      <li>امسح اللي في الملف، الصق المحتوى الجديد مكانه، واضغط <b>Commit changes</b>. الموقع بيتحدّث في خلال دقيقة.</li>
+    </ol>
+    <p class="small">مفيش باسورد ولا مفتاح بيتحفظ في الصفحة دي أو في الموقع. الحفظ بيتم بحسابك على جيت هاب بس.</p>
+  </div>
+</details>
+
+<div id="form"></div>
+
+<div id="out" hidden>
+  <h2>المحتوى الجديد جاهز</h2>
+  <p class="small" id="outnote"></p>
+  <textarea id="json" readonly></textarea>
+  <div class="top" style="margin-top:10px">
+    <button class="btn" id="copy">انسخ المحتوى</button>
+    <a class="btn ghost" id="gh" target="_blank" rel="noopener" href="https://github.com/mhassanokasha1/mhassanokasha1.github.io/edit/main/preview/content.json">افتح صفحة الحفظ في جيت هاب</a>
+    <button class="btn ghost" id="dl">نزّل content.json</button>
+  </div>
+  <p class="small">لو الصفحة رفضت اللصق، استخدم «نزّل content.json» وارفعه من <a class="link" href="https://github.com/mhassanokasha1/mhassanokasha1.github.io/upload/main/preview" target="_blank" rel="noopener">صفحة الرفع</a>.</p>
+</div>
+
+<div class="bar">
+  <b id="count">٠ تعديل</b>
+  <button class="btn" id="mk">جهّز المحتوى</button>
+</div>
+
+<script>
+(function(){
+  var GH = 'https://github.com/mhassanokasha1/mhassanokasha1.github.io/edit/main/preview/content.json';
+  var DRAFT = 'okc-draft-v1';
+  var base = null, draft = null, groups = [], changed = 0;
+
+  var $ = function(id){ return document.getElementById(id); };
+  function setStatus(txt, cls){ var e=$('status'); e.textContent=txt; e.className='status'+(cls?' '+cls:''); }
+
+  var GROUP = {hero:'الواجهة', sec:'عناوين الأقسام', about:'مين أنا', svc:'الخدمات',
+               book:'الكتب', song:'الأغاني', ch:'القنوات', contact:'التواصل', img:'الصور'};
+  var LABEL = {'hero.name':'الاسم', 'hero.sub':'السطر اللي تحت الاسم', 'hero.lede':'الجملة التعريفية',
+    'sec.about':'عنوان قسم مين أنا', 'sec.services':'عنوان قسم الخدمات', 'sec.books':'عنوان قسم الكتب',
+    'sec.songs':'عنوان قسم الأغاني', 'sec.channels':'عنوان قسم القنوات', 'sec.contact':'عنوان قسم التواصل',
+    'about.role':'المسمى الوظيفي', 'about.summary':'نبذة عنك', 'about.exp':'جملة الخبرة',
+    'songs.note1':'سطر تحت عنوان الأغاني', 'songs.note2':'سطر تاني تحت الأغاني', 'contact.note':'سطر تحت عنوان التواصل',
+    'contact.langs':'اللغات'};
+
+  function partLabel(key){
+    var p = key.split('.');
+    if (LABEL[key]) return LABEL[key];
+    var tail = p[p.length-1];
+    if (p[0]==='svc') return ({title:'اسم الخدمة', one:'سطر مختصر', para:'الوصف'})[tail] || tail;
+    if (p[0]==='book') return ({title:'اسم الكتاب', meta:'تفاصيل الكتاب', link:'لينك التحميل'})[tail] || tail;
+    if (p[0]==='song') return ({name:'اسم الأغنية', link:'لينك الفيديو'})[tail] || tail;
+    if (p[0]==='ch') return ({name:'اسم القناة', meta:'تفاصيل القناة', link:'لينك القناة'})[tail] || tail;
+    if (p[0]==='contact') return ({value:'القيمة', link:'اللينك'})[tail] || tail;
+    if (p[0]==='img') return 'لينك الصورة';
+    return tail;
+  }
+  function groupKey(key){
+    var p = key.split('.');
+    if (p[0]==='svc') return 'svc.'+p[1];
+    if (p[0]==='book') return 'book.'+p[1];
+    if (p[0]==='song') return 'song.'+p[1];
+    if (p[0]==='ch' && p[1] && p[1].indexOf('stat')!==0) return 'ch.'+p[1];
+    if (p[0]==='ch') return 'ch.stats';
+    if (p[0]==='contact') return 'contact.'+p[1];
+    if (p[0]==='img') return 'img.all';
+    return p[0];
+  }
+  function groupTitle(g){
+    var p = g.split('.');
+    if (p[0]==='img') return 'الصور (لينكات)';
+    if (p[0]==='ch' && p[1]==='stats') return 'أرقام القنوات';
+    if (p[0]==='svc') return 'خدمة: ' + titleOf('svc.'+p[1]+'.title');
+    if (p[0]==='book') return 'كتاب ' + p[1] + ': ' + titleOf('book.'+p[1]+'.title');
+    if (p[0]==='song') return 'أغنية ' + p[1] + ': ' + titleOf('song.'+p[1]+'.name');
+    if (p[0]==='ch') return 'قناة ' + p[1] + ': ' + titleOf('ch.'+p[1]+'.name');
+    if (p[0]==='contact') return 'تواصل ' + p[1];
+    return GROUP[p[0]] || p[0];
+  }
+  function titleOf(key){
+    var v = current()[key];
+    if (v && v[0]) return v[0].slice(0,42);
+    if (v && v[1]) return v[1].slice(0,42);
+    return '';
+  }
+  function current(){ return draft || base; }
+
+  function build(){
+    var data = current();
+    var form = $('form'); form.innerHTML='';
+    var order = [], map = {};
+    function push(g){ if(!map[g]){ map[g]=[]; order.push(g); } return map[g]; }
+    Object.keys(data.t||{}).forEach(function(k){ push(groupKey(k)).push({k:k, type:'text', v:data.t[k]}); });
+    Object.keys(data.h||{}).forEach(function(k){ push(groupKey(k)).push({k:k, type:'href', v:data.h[k]}); });
+    Object.keys(data.i||{}).forEach(function(k){ push(groupKey(k)).push({k:k, type:'img', v:data.i[k]}); });
+
+    order.forEach(function(g){
+      var d = document.createElement('details');
+      var sum = document.createElement('summary');
+      sum.textContent = groupTitle(g) + ' (' + map[g].length + ')';
+      d.appendChild(sum);
+      var body = document.createElement('div'); body.className='body';
+      map[g].forEach(function(f){ body.appendChild(field(f)); });
+      d.appendChild(body);
+      form.appendChild(d);
+    });
+  }
+
+  function field(f){
+    var wrap = document.createElement('div');
+    wrap.className='f'; wrap.dataset.k = f.k;
+    var lab = document.createElement('label');
+    lab.textContent = partLabel(f.k);
+    var hint = document.createElement('span'); hint.className='hint';
+    hint.textContent = ' — ' + f.k;
+    lab.appendChild(hint);
+    wrap.appendChild(lab);
+
+    if (f.type === 'text') {
+      var ar = f.v ? f.v[0] : null, en = f.v ? f.v[1] : null;
+      if (ar !== null) wrap.appendChild(inputFor(f, 'ar', ar, 'rtl'));
+      if (en !== null) {
+        var le = document.createElement('span'); le.className='lbl-en'; le.textContent='بالإنجليزي';
+        wrap.appendChild(le);
+        wrap.appendChild(inputFor(f, 'en', en, 'ltr'));
+      }
+      if (ar === null && en !== null) wrap.appendChild(inputFor(f, 'ar', en, 'rtl'));
+    } else {
+      wrap.appendChild(inputFor(f, f.type, f.v || '', 'ltr'));
+      if (f.type === 'img' && f.v) {
+        var im = document.createElement('img'); im.src = f.v; im.alt=''; im.loading='lazy';
+        wrap.appendChild(im);
+      }
+    }
+    return wrap;
+  }
+
+  function inputFor(f, slot, val, dir){
+    var el;
+    if (f.type === 'text' && (val.length > 80 || val.indexOf('\n') > -1)) {
+      el = document.createElement('textarea');
+    } else {
+      el = document.createElement('input');
+      el.type = (f.type === 'text') ? 'text' : 'url';
+      if (f.type !== 'text') el.placeholder = 'https://…';
+    }
+    el.dir = dir; el.value = val;
+    el.dataset.slot = slot;
+    el.addEventListener('input', function(){ onInput(f, slot, el.value, el); });
+    return el;
+  }
+
+  function onInput(f, slot, val, el){
+    if (!draft) draft = JSON.parse(JSON.stringify(base));
+    if (f.type === 'text') {
+      if (!draft.t[f.k]) draft.t[f.k] = [null, null];
+      if (slot === 'ar') draft.t[f.k][0] = val; else draft.t[f.k][1] = val;
+    } else if (f.type === 'href') draft.h[f.k] = val;
+    else draft.i[f.k] = val;
+    if (f.type === 'img' && val) {
+      var box = el.parentNode, im = box.querySelector('img');
+      if (!im) { im = document.createElement('img'); im.alt=''; im.loading='lazy'; box.appendChild(im); }
+      im.src = val;
+    }
+    try { localStorage.setItem(DRAFT, JSON.stringify(draft)); } catch(e){}
+    recount();
+  }
+
+  function recount(){
+    var d = draft || base, n = 0;
+    if (draft) {
+      ['t','h','i'].forEach(function(sec){
+        Object.keys(d[sec]||{}).forEach(function(k){
+          var a = JSON.stringify(d[sec][k]), b = JSON.stringify((base[sec]||{})[k]);
+          if (a !== b) n++;
+        });
+      });
+    }
+    changed = n;
+    $('count').textContent = n ? (n + ' تعديل') : 'مفيش تعديلات';
+  }
+
+  function makeJson(){
+    var d = current();
+    var out = {v:1, t:{}, h:{}, i:{}};
+    Object.keys(d.t||{}).forEach(function(k){
+      var v = d.t[k], baseV = (base.t||{})[k];
+      if (JSON.stringify(v) !== JSON.stringify(baseV)) out.t[k] = v;
+    });
+    Object.keys(d.h||{}).forEach(function(k){
+      if ((d.h[k]||'') !== ((base.h||{})[k]||'')) out.h[k] = d.h[k];
+    });
+    Object.keys(d.i||{}).forEach(function(k){
+      if ((d.i[k]||'') !== ((base.i||{})[k]||'')) out.i[k] = d.i[k];
+    });
+    return out;
+  }
+
+  function renderOut(){
+    var out = makeJson();
+    var n = Object.keys(out.t).length + Object.keys(out.h).length + Object.keys(out.i).length;
+    var json = JSON.stringify(out, null, 0);
+    $('json').value = json;
+    $('out').hidden = false;
+    $('outnote').textContent = n
+      ? ('فيه ' + n + ' تعديل. الملف اللي هتحفظه بيحتوي التعديلات بس (' + json.length + ' حرف).')
+      : 'مفيش تعديلات — الملف فاضي، يعني الموقع هيفضل زي ما هو.';
+    $('out').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function load(url){
+    setStatus('بحمّل المحتوى…');
+    fetch(url, {cache:'no-store'}).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(c){
+      base = {v:1, t:c.t||{}, h:c.h||{}, i:c.i||{}};
+      var saved = null;
+      try { saved = localStorage.getItem(DRAFT); } catch(e){}
+      if (saved) {
+        try { draft = JSON.parse(saved); } catch(e){ draft = null; }
+      }
+      setStatus('تم تحميل المحتوى المنشور. عدّل اللي تحبه.', 'ok');
+      build(); recount();
+      if (draft) {
+        var n = changed;
+        if (n > 0) setStatus('عندك ' + n + ' تعديل محفوظ على الجهاز من قبل — ظاهرين تحت. اضغط «رجّع المحتوى المنشور» لو عايز تبدأ من جديد.', 'ok');
+      }
+    }).catch(function(err){
+      setStatus('مش قادر أحمّل content.json (' + err.message + '). افتح الصفحة من نفس مجلد الموقع.', 'err');
+    });
+  }
+
+  $('mk').addEventListener('click', renderOut);
+  $('copy').addEventListener('click', function(){
+    var t = $('json');
+    t.removeAttribute('readonly'); t.select(); t.setSelectionRange(0, t.value.length);
+    var done = false;
+    try { done = document.execCommand('copy'); } catch(e){}
+    t.setAttribute('readonly','readonly');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t.value).then(function(){
+        $('copy').textContent = 'اتنسخ ✓';
+        setTimeout(function(){ $('copy').textContent = 'انسخ المحتوى'; }, 2500);
+      }).catch(function(){ $('copy').textContent = done ? 'اتنسخ ✓' : 'اضغط مطوّل وانسخ'; });
+    } else {
+      $('copy').textContent = done ? 'اتنسخ ✓' : 'اضغط مطوّل وانسخ';
+    }
+  });
+  $('dl').addEventListener('click', function(){
+    var blob = new Blob([$('json').value], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'content.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('reload').addEventListener('click', function(){
+    if (!confirm('هيتمسح أي تعديل محفوظ على الجهاز. متأكد؟')) return;
+    try { localStorage.removeItem(DRAFT); } catch(e){}
+    draft = null; load('content.json');
+  });
+  $('search').addEventListener('input', function(){
+    var q = this.value.trim().toLowerCase();
+    var boxes = document.querySelectorAll('#form details');
+    for (var i=0;i<boxes.length;i++){
+      var box = boxes[i], hit = !q;
+      if (q) {
+        var txt = box.textContent.toLowerCase();
+        hit = txt.indexOf(q) > -1;
+        if (hit) box.open = true;
+      }
+      box.style.display = hit ? '' : 'none';
+    }
+  });
+
+  load('content.json');
+})();
+</script>
+</body>
+</html>
