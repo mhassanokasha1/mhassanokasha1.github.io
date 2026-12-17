@@ -1277,13 +1277,15 @@ body.ar .hsub{letter-spacing:0}
   .hbtns{flex-wrap:wrap;justify-content:center;max-width:100%}
 }
 
-/* ================= kids mode ================= */
-#kidsBtn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 12px;
-  font-family:inherit;font-weight:800;font-size:12.5px;line-height:1;cursor:pointer;
-  border:2px solid #6C4FE0;background:#FFD86B;color:#3B2E6E;white-space:nowrap;flex:0 0 auto}
-#kidsBtn .ki{font-size:15px;line-height:1}
-#kidsBtn:active{transform:translateY(1px)}
-body.kids #kidsBtn{background:#6C4FE0;color:#fff;border-color:#3B2E6E}
+#kidsBtn{display:inline-flex;align-items:center;gap:4px;border-radius:10px;padding:5px 8px;
+  font-family:inherit;font-size:10.5px;font-weight:700;line-height:1;cursor:pointer;
+  border:1px solid rgba(128,128,128,.30);background:transparent;color:inherit;
+  opacity:.60;white-space:nowrap;flex:0 0 auto}
+#kidsBtn:hover{opacity:1}
+#kidsBtn .ki{font-size:11px;line-height:1}
+body.kids #kidsBtn{opacity:1;font-size:13px;padding:10px 15px;border-radius:999px;font-weight:800;
+  background:#6C4FE0;color:#fff;border:2px solid #3B2E6E;box-shadow:0 4px 0 rgba(59,46,110,.22)}
+body.kids #kidsBtn .ki{font-size:17px}
 #kidsArt{display:none}
 body.kids #kidsArt{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 body.kids #kidsArt svg{position:absolute;width:min(46vw,320px);height:auto;opacity:.45}
@@ -1315,7 +1317,6 @@ body.kids h1,body.kids h2,body.kids h3,body.kids .dhero h1{color:#3B2E6E}
 body.kids .dhero .drole{color:#6C4FE0}
 body.kids .dlang{background:#FFD86B;border-color:#6C4FE0;color:#3B2E6E}
 body.kids .dnav nav a.on{background:#6C4FE0;color:#fff}
-/* the published portfolio page: same palette through its own tokens */
 body.kids .topbar,body.kids .card,body.kids .svc,body.kids .bcard,body.kids .chrow,
 body.kids .song,body.kids .vbox div,body.kids .qrbox{background:#FFFDF6 !important;
   border:2px solid rgba(108,79,224,.30) !important;border-radius:22px !important}
