@@ -1259,6 +1259,54 @@ body.ar .hsub{letter-spacing:0}
   .hbtns{flex-wrap:wrap;justify-content:center;max-width:100%}
 }
 
+#kidsBtn{display:inline-flex;align-items:center;gap:4px;border-radius:10px;padding:5px 8px;
+  font-family:inherit;font-size:10.5px;font-weight:700;line-height:1;cursor:pointer;
+  border:1px solid rgba(128,128,128,.30);background:transparent;color:inherit;
+  opacity:.60;white-space:nowrap;flex:0 0 auto}
+#kidsBtn:hover{opacity:1}
+#kidsBtn .ki{font-size:11px;line-height:1}
+body.kids #kidsBtn{opacity:1;font-size:13px;padding:10px 15px;border-radius:999px;font-weight:800;
+  background:#6C4FE0;color:#fff;border:2px solid #3B2E6E;box-shadow:0 4px 0 rgba(59,46,110,.22)}
+body.kids #kidsBtn .ki{font-size:17px}
+#kidsArt{display:none}
+body.kids #kidsArt{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+body.kids #kidsArt svg{position:absolute;width:min(46vw,320px);height:auto;opacity:.45}
+body.kids #kidsArt .k1{top:-30px;left:-60px;transform:rotate(-12deg)}
+body.kids #kidsArt .k2{top:22%;right:-70px;transform:rotate(14deg);width:min(40vw,260px)}
+body.kids #kidsArt .k3{bottom:12%;left:-70px;transform:rotate(8deg);width:min(42vw,280px)}
+body.kids #kidsArt .k4{bottom:-40px;right:-50px;transform:rotate(-8deg);width:min(50vw,340px)}
+body.kids #kidsArt .k5{top:46%;left:38%;width:min(26vw,160px);opacity:.3}
+
+body.kids{--bg:#FFF6E0;--ink:#3B2E6E;--muted:#5B4A8C;--grid:rgba(108,79,224,.24);
+  --g1:#6C4FE0;--g2:#6C4FE0;--g3:#FFD86B;--btntext:#ffffff;
+  --glass:#FFFDF6;--glass2:#FFF3D6;--glass3:#FFFCF0;
+  --edge:none;--sh:none;--sheen:none;--tint:rgba(108,79,224,.12);--blur:0;
+  background:#FFF6E0;color:#3B2E6E}
+body.kids .dnav,body.kids .dhero,body.kids .dtrack,body.kids .dstats div,
+body.kids .dcontact a,body.kids .dcontact div,body.kids .svc,body.kids .brow,
+body.kids .song,body.kids .chrow,body.kids .sec{
+  background:#FFFDF6 !important;border:2px solid rgba(108,79,224,.30) !important;border-radius:22px !important;
+  box-shadow:0 8px 0 -3px rgba(108,79,224,.10) !important}
+body.kids .dbtn{background:#6C4FE0 !important;color:#fff !important;border-color:#6C4FE0 !important}
+body.kids .dbtn.gold{background:#FFD86B !important;color:#3B2E6E !important}
+body.kids .dbtn.ghost{background:#FFFDF6 !important;color:#3B2E6E !important;border-color:#6C4FE0 !important}
+body.kids .dfoot{background:#6C4FE0 !important;color:#fff !important}
+body.kids .dfoot a,body.kids .dfoot span{color:#fff !important}
+body.kids .dstats b{color:#E0654F}
+body.kids .dtrack .dk,body.kids .dtrack em,body.kids .snum{color:#6C4FE0}
+body.kids .dhero img{border-color:#FFD86B}
+body.kids h1,body.kids h2,body.kids h3,body.kids .dhero h1{color:#3B2E6E}
+body.kids .dhero .drole{color:#6C4FE0}
+body.kids .dlang{background:#FFD86B;border-color:#6C4FE0;color:#3B2E6E}
+body.kids .dnav nav a.on{background:#6C4FE0;color:#fff}
+body.kids .topbar,body.kids .card,body.kids .svc,body.kids .bcard,body.kids .chrow,
+body.kids .song,body.kids .vbox div,body.kids .qrbox{background:#FFFDF6 !important;
+  border:2px solid rgba(108,79,224,.30) !important;border-radius:22px !important}
+body.kids .brand b,body.kids .sec h2{color:#3B2E6E !important}
+body.kids .lede,body.kids .para,body.kids .one,body.kids .svc li,body.kids .get{color:#4A3A7A !important}
+body.kids .jbtn,body.kids .obtn,body.kids .chgo,body.kids .dl{background:#6C4FE0 !important;color:#fff !important}
+body.kids .snum,body.kids .hvisits b{color:#6C4FE0 !important}
+
 /* ================= dev preview shell: navy & gold ================= */
 body.brand{--bg:#f7f3e8;--ink:#0e2136;--muted:#4f6478;--grid:rgba(14,33,54,.14);
   --g1:#a8842a;--g2:#0e2136;--g3:#c9a227;--btntext:#fffdf7;
@@ -1334,12 +1382,15 @@ body.brand .hcopy .cv,body.brand .about .cv{display:none}
 
 
 /* ================= kids mode ================= */
-#kidsBtn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 12px;
-  font-family:inherit;font-weight:800;font-size:12.5px;line-height:1;cursor:pointer;
-  border:2px solid #6C4FE0;background:#FFD86B;color:#3B2E6E;white-space:nowrap;flex:0 0 auto}
-#kidsBtn .ki{font-size:15px;line-height:1}
-#kidsBtn:active{transform:translateY(1px)}
-body.kids #kidsBtn{background:#6C4FE0;color:#fff;border-color:#3B2E6E}
+#kidsBtn{display:inline-flex;align-items:center;gap:4px;border-radius:10px;padding:5px 8px;
+  font-family:inherit;font-size:10.5px;font-weight:700;line-height:1;cursor:pointer;
+  border:1px solid rgba(128,128,128,.30);background:transparent;color:inherit;
+  opacity:.60;white-space:nowrap;flex:0 0 auto}
+#kidsBtn:hover{opacity:1}
+#kidsBtn .ki{font-size:11px;line-height:1}
+body.kids #kidsBtn{opacity:1;font-size:13px;padding:10px 15px;border-radius:999px;font-weight:800;
+  background:#6C4FE0;color:#fff;border:2px solid #3B2E6E;box-shadow:0 4px 0 rgba(59,46,110,.22)}
+body.kids #kidsBtn .ki{font-size:17px}
 #kidsArt{display:none}
 body.kids #kidsArt{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 body.kids #kidsArt svg{position:absolute;width:min(46vw,320px);height:auto;opacity:.45}
@@ -1371,7 +1422,6 @@ body.kids h1,body.kids h2,body.kids h3,body.kids .dhero h1{color:#3B2E6E}
 body.kids .dhero .drole{color:#6C4FE0}
 body.kids .dlang{background:#FFD86B;border-color:#6C4FE0;color:#3B2E6E}
 body.kids .dnav nav a.on{background:#6C4FE0;color:#fff}
-/* the published portfolio page: same palette through its own tokens */
 body.kids .topbar,body.kids .card,body.kids .svc,body.kids .bcard,body.kids .chrow,
 body.kids .song,body.kids .vbox div,body.kids .qrbox{background:#FFFDF6 !important;
   border:2px solid rgba(108,79,224,.30) !important;border-radius:22px !important}
