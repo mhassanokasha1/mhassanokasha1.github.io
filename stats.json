@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T05:16:53Z",
+ "updated": "2026-12-19T05:21:00Z",
  "channels": {
   "Knowledgeplanettv": {
    "name": "كوكب المعرفة TV",
@@ -12,7 +12,7 @@
    "name": "معلومة دينية",
    "id": "UC3yd0se-5a8SiUwwY5Ueg-A",
    "videos": 51,
-   "subs": 89,
+   "subs": 90,
    "views": 20065
   },
   "AklaMasr": {
@@ -53,7 +53,7 @@
  },
  "totals": {
   "videos": 223,
-  "subs": 414,
+  "subs": 415,
   "views": 143607,
   "channels": 7
  }
