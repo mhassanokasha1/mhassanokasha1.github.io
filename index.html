@@ -2252,7 +2252,7 @@ body.kids .snum,body.kids .hvisits b{color:#6C4FE0 !important}
      var t=st.totals||{}, ar=(document.documentElement.lang!=='en');
      for(var i=0;i<nodes.length;i++){
        var n=nodes[i], k=n.getAttribute('data-stat');
-       if(k&&t[k]!=null){ n.textContent=(k==='subs')?((t.subs||0)+'+'):t[k]; }
+       if(k&&t[k]!=null){ n.textContent=(k==='subs')?((t.subs||0)+'+'):(typeof t[k]==='number'?t[k].toLocaleString('en-US'):t[k]); }
        var h=n.getAttribute('data-yt');
        if(h&&st.channels[h]&&st.channels[h].videos!=null){
          var v=st.channels[h].videos;
