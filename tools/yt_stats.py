@@ -26,6 +26,15 @@ def num(s):
     return int(m.group(0)) if m else None
 
 
+def parse_views(html):
+    """Total channel views from the About page, e.g. "viewCountText":"40,133 مشاهدة"."""
+    m = re.search(r'"viewCountText":"([^"]*)"', html)
+    if m:
+        return num(m.group(1))
+    m = re.search(r"([\d٠-٩,]{1,12})\s*(?:مشاهدة|views)", html)
+    return num(m.group(1)) if m else None
+
+
 def parse_count(labels, kind):
     for l in labels:
         if kind == "videos":
@@ -66,10 +75,12 @@ def main():
             vids = parse_count(labels2, "videos")
             subs = subs if subs is not None else parse_count(labels2, "subs")
             cid = cid or re.search(r"channel/(UC[A-Za-z0-9_-]{20,24})", html2)
+        about = fetch("https://www.youtube.com/@%s/about" % handle)
+        views = parse_views(about)
         out["channels"][handle] = {
             "name": title.group(1) if title else name,
             "id": cid.group(1) if cid else None,
-            "videos": vids, "subs": subs,
+            "videos": vids, "subs": subs, "views": views,
         }
         if vids is not None:
             ok += 1
@@ -77,10 +88,16 @@ def main():
         if subs:
             out["totals"]["subs"] += subs
         print(handle, out["channels"][handle], flush=True)
+    all_views = [c["views"] for c in out["channels"].values()]
+    if all_views and all(v is not None for v in all_views):
+        out["totals"]["views"] = sum(all_views)
     out["totals"]["channels"] = len(CHANNELS)
-    path = sys.argv[1] if len(sys.argv) > 1 else "/tmp/stats.json"
-    json.dump(out, open(path, "w"), ensure_ascii=False, indent=1)
-    print("wrote", path, "ok", ok, "of", len(CHANNELS))
+    paths = sys.argv[1:] or ["/tmp/stats.json"]
+    body = json.dumps(out, ensure_ascii=False, indent=1)
+    for path in paths:
+        open(path, "w").write(body)
+        print("wrote", path)
+    print("ok", ok, "of", len(CHANNELS))
     return 0 if ok == len(CHANNELS) else 1
 
 
