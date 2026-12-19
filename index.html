@@ -1158,6 +1158,7 @@ body.ar .supid code{letter-spacing:0}
 .hstats a:hover{color:var(--ink);border-bottom-color:rgba(194,161,94,.5)}
 .hstats b{color:var(--ink);font-weight:700}
 .hstats i{font-style:normal;opacity:.45}
+.hstats a:has(b[data-stat="views"]:empty),.hstats i.vsep:has(+a>b[data-stat="views"]:empty){display:none}
 body.ar .hstats{font-size:16px}
 .sec{margin:34px 0 12px}
 body.dark .sec{margin:38px 0 12px}
@@ -1404,7 +1405,7 @@ body.kids .snum,body.kids .hvisits b{color:#6C4FE0 !important}
     <div class="hcopy">
       <h1><em data-c="hero.name" data-en="Mohammed Okasha" data-ar="محمد عكاشة">Mohammed Okasha</em></h1>
       <p data-c="hero.lede" class="lede" data-en="Warehouse, operations and systems officer by day, content creator by night." data-ar="مسؤول مخازن وتشغيل وأنظمة بالنهار، وصانع محتوى بالليل.">Warehouse, operations and systems officer by day, content creator by night.</p>
-      <p class="hvisits" id="visits" hidden><span id="visitsNum">—</span> <span data-en="visits" data-ar="زيارة للموقع">زيارة للموقع</span></p><p class="hstats"><a href="#channels"><b>8</b> <span data-en="channels" data-ar="قنوات">channels</span></a><i>&middot;</i><a href="#channels"><b data-stat="videos">202</b> <span data-en="videos" data-ar="فيديو">videos</span></a><i>&middot;</i><a href="#books"><b>6</b> <span data-en="books" data-ar="كتب">books</span></a></p>
+      <p class="hvisits" id="visits" hidden><span id="visitsNum">—</span> <span data-en="visits" data-ar="زيارة للموقع">زيارة للموقع</span></p><p class="hstats"><a href="#channels"><b>8</b> <span data-en="channels" data-ar="قنوات">channels</span></a><i>&middot;</i><a href="#channels"><b data-stat="videos">202</b> <span data-en="videos" data-ar="فيديو">videos</span></a><i class="vsep">&middot;</i><a class="vitem" href="#channels"><b data-stat="views"></b> <span data-en="views" data-ar="مشاهدة">views</span></a><i>&middot;</i><a href="#books"><b>6</b> <span data-en="books" data-ar="كتب">books</span></a></p>
       <div class="hbtns"><button class="jbtn" id="pwaBtn" type="button" hidden>ثبّت الموقع</button><a class="jbtn" href="#services" data-en="See my work" data-ar="شوف شغلي">See my work</a><a class="jbtn dlcv" href="cv.pdf" download data-en="Download CV (PDF)" data-ar="حمّل السيرة PDF">حمّل السيرة PDF</a><a class="obtn" href="#contact" data-en="Contact me" data-ar="كلّمني">Contact me</a></div>
     </div>
   </section>
