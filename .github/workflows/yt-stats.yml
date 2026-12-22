@@ -17,7 +17,19 @@ jobs:
         run: python3 tools/yt_stats.py stats.json preview/stats.json
       - name: Commit stats.json if it changed
         run: |
+          set -u
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats.json preview/stats.json
-          if git diff --cached --quiet; then echo "no change"; else git commit -m "Update YouTube stats"; git push; fi
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Update YouTube stats"
+          # main can move while this job runs (manual edits, other commits),
+          # so rebase and retry instead of failing on a rejected push.
+          for i in 1 2 3 4; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "pushed on attempt $i"; exit 0
+            fi
+            echo "push attempt $i rejected, retrying in 5s"
+            sleep 5
+          done
+          echo "could not push after 4 attempts"; exit 1
