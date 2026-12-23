@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-23T05:22:46Z",
+ "updated": "2026-12-23T07:40:41Z",
  "channels": {
   "Knowledgeplanettv": {
    "name": "كوكب المعرفة TV",
    "id": "UC6cvyhrHNm2_EDdeuJQEXkA",
-   "videos": 50,
+   "videos": 51,
    "subs": 119,
    "views": 53104
   },
@@ -32,7 +32,7 @@
   "HaddoutaTales": {
    "name": "Haddouta - حدوتة",
    "id": "UC54-1xqvfgbrVKiFEFGtJSg",
-   "videos": 51,
+   "videos": 52,
    "subs": 6,
    "views": 179
   },
@@ -46,13 +46,13 @@
   "BoslaMasr": {
    "name": "بوصلة الحياة",
    "id": "UCokMblr-4A56fWSB2GfZ9bA",
-   "videos": 12,
+   "videos": 13,
    "subs": 8,
    "views": 2822
   }
  },
  "totals": {
-  "videos": 273,
+  "videos": 276,
   "subs": 486,
   "views": 181329,
   "channels": 7
