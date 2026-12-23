@@ -3,7 +3,12 @@ name: YouTube stats
 on:
   schedule:
     - cron: '30 4 * * *'   # 04:30 UTC = 06:30 Cairo
+    - cron: '30 6 * * *'   # 06:30 UTC = 08:30 Cairo, backup in case the first fire is skipped
   workflow_dispatch:
+
+concurrency:
+  group: yt-stats
+  cancel-in-progress: false
 
 permissions:
   contents: write
