@@ -2261,6 +2261,18 @@ body.kids .snum,body.kids .hvisits b{color:#6C4FE0 !important}
        if(c.views==null)_v=false; else t.views+=c.views;
      }
      if(!_v)delete t.views;
+     try{
+       var asof=document.querySelector('[data-c="ch.asof"]');
+       if(asof&&st.updated){
+         var pp=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(st.updated)).reduce(function(a,x){a[x.type]=x.value;return a;},{});
+         var hh=parseInt(pp.hour,10), h12=hh%12||12, suf=(hh<12?'\u0635':'\u0645');
+         var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(pp.month,10)-1];
+         var arTxt='\u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u062d\u062a\u0649 '+pp.day+'/'+pp.month+' '+h12+':'+pp.minute+suf;
+         var enTxt='Counts as of '+pp.day+' '+M+', '+h12+':'+pp.minute+' '+(hh<12?'AM':'PM');
+         asof.setAttribute('data-ar',arTxt); asof.setAttribute('data-en',enTxt);
+         asof.textContent = ar?arTxt:enTxt;
+       }
+     }catch(e){}
      for(var i=0;i<nodes.length;i++){
        var n=nodes[i], k=n.getAttribute('data-stat');
        if(k&&t[k]!=null){ n.textContent=(k==='subs')?((t.subs||0)+'+'):(typeof t[k]==='number'?t[k].toLocaleString('en-US'):t[k]); }
