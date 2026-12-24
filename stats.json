@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-23T07:40:41Z",
+ "updated": "2026-12-24T05:16:34Z",
  "channels": {
   "Knowledgeplanettv": {
    "name": "كوكب المعرفة TV",
    "id": "UC6cvyhrHNm2_EDdeuJQEXkA",
-   "videos": 51,
-   "subs": 119,
-   "views": 53104
+   "videos": 54,
+   "subs": 131,
+   "views": 54479
   },
   "IslamicInfoEg": {
    "name": "معلومة دينية",
    "id": "UC3yd0se-5a8SiUwwY5Ueg-A",
-   "videos": 60,
-   "subs": 112,
-   "views": 28236
+   "videos": 62,
+   "subs": 116,
+   "views": 28698
   },
   "AklaMasr": {
    "name": "أكلة - Akla",
    "id": "UCNTK80XC2KAJSsCx2O9B5RA",
-   "videos": 51,
-   "subs": 85,
-   "views": 52696
+   "videos": 53,
+   "subs": 87,
+   "views": 52865
   },
   "SahetkAwlan": {
    "name": "صحتك أولا",
    "id": "UCFWLJARbh08B5X5Jj_RBDYg",
-   "videos": 35,
+   "videos": 36,
    "subs": 29,
-   "views": 18728
+   "views": 19171
   },
   "HaddoutaTales": {
    "name": "Haddouta - حدوتة",
    "id": "UC54-1xqvfgbrVKiFEFGtJSg",
-   "videos": 52,
-   "subs": 6,
-   "views": 179
+   "videos": 53,
+   "subs": 7,
+   "views": 188
   },
   "oka-sha": {
    "name": "Okasha / محمد عكاشة",
@@ -46,15 +46,15 @@
   "BoslaMasr": {
    "name": "بوصلة الحياة",
    "id": "UCokMblr-4A56fWSB2GfZ9bA",
-   "videos": 13,
-   "subs": 8,
-   "views": 2822
+   "videos": 14,
+   "subs": 9,
+   "views": 2845
   }
  },
  "totals": {
-  "videos": 276,
-  "subs": 486,
-  "views": 181329,
+  "videos": 286,
+  "subs": 506,
+  "views": 183810,
   "channels": 7
  }
 }
