@@ -1657,7 +1657,7 @@ body.kids .snum,body.kids .hvisits b{color:#6C4FE0 !important}
   <span><b data-c="ch.stat2">158,238+</b> <span class="unit" data-en="views" data-ar="مشاهدة">views</span></span>
   <span><b data-stat="videos">272</b> <span class="unit" data-en="videos" data-ar="فيديو">videos</span></span>
   </div>
-    <p class="hvisits" style="margin:7px 0 0" data-c="ch.asof" data-en="Counts as of 24 Dec, 7:16 AM" data-ar="الأرقام حتى ٢٤/١٢ ٧:١٦ص">الأرقام حتى ٢٤/١٢ ٧:١٦ص</p>
+    <p class="hvisits" id="statsAsOf" style="margin:7px 0 0" data-en="Counts as of 24 Dec, 7:16 AM" data-ar="الأرقام حتى ٢٤/١٢ ٧:١٦ص">الأرقام حتى ٢٤/١٢ ٧:١٦ص</p>
     <p class="hvisits" style="margin:3px 0 0" data-c="ch.shorts90" data-en="Shorts, last 90 days: 47,864 views" data-ar="شورتس آخر ٩٠ يوم: ٤٧,٨٦٤ مشاهدة">شورتس آخر ٩٠ يوم: ٤٧,٨٦٤ مشاهدة</p>
     <div class="chlist">
 <a data-c-href="ch.1.link" class="chrow" href="https://www.youtube.com/@Knowledgeplanettv" target="_blank" rel="noopener"><img data-c-img="img.ch.1" class="cav" alt="" src="img/p20.webp" alt="" loading="lazy"><div class="cht"><b data-c="ch.1.name" data-en="Kawkab Al-Maarifa TV" data-ar="كوكب المعرفة">Kawkab Al-Maarifa TV</b><small data-c="ch.1.meta" data-yt="Knowledgeplanettv" data-en="YouTube · 39 videos" data-ar="يوتيوب · 39 فيديو">YouTube · 39 videos</small></div><span class="chgo" data-en="Visit ›" data-ar="زيارة ‹">Visit ›</span></a>
@@ -2266,7 +2266,7 @@ body.kids .snum,body.kids .hvisits b{color:#6C4FE0 !important}
        if(st2&&t.views!=null) st2.textContent=t.views.toLocaleString('en-US')+'+';
      }catch(e){}
      try{
-       var asof=document.querySelector('[data-c="ch.asof"]');
+       var asof=document.getElementById('statsAsOf');
        if(asof&&st.updated){
          var pp=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(st.updated)).reduce(function(a,x){a[x.type]=x.value;return a;},{});
          var hh=parseInt(pp.hour,10), h12=hh%12||12, suf=(hh<12?'\u0635':'\u0645');
