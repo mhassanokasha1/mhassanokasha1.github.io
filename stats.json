@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T05:16:34Z",
+ "updated": "2026-12-24T05:21:33Z",
  "channels": {
   "Knowledgeplanettv": {
    "name": "كوكب المعرفة TV",
@@ -34,7 +34,7 @@
    "id": "UC54-1xqvfgbrVKiFEFGtJSg",
    "videos": 53,
    "subs": 7,
-   "views": 188
+   "views": 180
   },
   "oka-sha": {
    "name": "Okasha / محمد عكاشة",
@@ -54,7 +54,7 @@
  "totals": {
   "videos": 286,
   "subs": 506,
-  "views": 183810,
+  "views": 183802,
   "channels": 7
  }
 }
