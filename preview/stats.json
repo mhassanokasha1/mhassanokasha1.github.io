@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-25T05:24:09Z",
+ "updated": "2026-12-25T07:40:40Z",
  "channels": {
   "Knowledgeplanettv": {
    "name": "كوكب المعرفة TV",
    "id": "UC6cvyhrHNm2_EDdeuJQEXkA",
-   "videos": 57,
+   "videos": 58,
    "subs": 135,
    "views": 59398
   },
@@ -19,7 +19,7 @@
    "name": "أكلة - Akla",
    "id": "UCNTK80XC2KAJSsCx2O9B5RA",
    "videos": 55,
-   "subs": 92,
+   "subs": 93,
    "views": 54825
   },
   "SahetkAwlan": {
@@ -33,8 +33,8 @@
    "name": "Haddouta - حدوتة",
    "id": "UC54-1xqvfgbrVKiFEFGtJSg",
    "videos": 56,
-   "subs": 7,
-   "views": 192
+   "subs": 6,
+   "views": 196
   },
   "oka-sha": {
    "name": "Okasha / محمد عكاشة",
@@ -46,15 +46,15 @@
   "BoslaMasr": {
    "name": "بوصلة الحياة",
    "id": "UCokMblr-4A56fWSB2GfZ9bA",
-   "videos": 16,
+   "videos": 17,
    "subs": 9,
    "views": 3208
   }
  },
  "totals": {
-  "videos": 301,
+  "videos": 303,
   "subs": 524,
-  "views": 195429,
+  "views": 195433,
   "channels": 7
  }
 }
