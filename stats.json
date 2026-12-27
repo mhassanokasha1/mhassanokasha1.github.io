@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-27T05:16:07Z",
+ "updated": "2026-12-27T07:30:07Z",
  "channels": {
   "Knowledgeplanettv": {
    "name": "كوكب المعرفة TV",
    "id": "UC6cvyhrHNm2_EDdeuJQEXkA",
-   "videos": 60,
-   "subs": 140,
+   "videos": 61,
+   "subs": 141,
    "views": 65035
   },
   "IslamicInfoEg": {
@@ -34,27 +34,27 @@
    "id": "UC54-1xqvfgbrVKiFEFGtJSg",
    "videos": 57,
    "subs": 7,
-   "views": 241
+   "views": 269
   },
   "oka-sha": {
    "name": "Okasha / محمد عكاشة",
    "id": "UClLwblxyXGUp1Tlxv_Ozndg",
    "videos": 14,
    "subs": 128,
-   "views": 25570
+   "views": 25571
   },
   "BoslaMasr": {
    "name": "بوصلة الحياة",
    "id": "UCokMblr-4A56fWSB2GfZ9bA",
-   "videos": 20,
+   "videos": 21,
    "subs": 10,
    "views": 3714
   }
  },
  "totals": {
-  "videos": 321,
-  "subs": 541,
-  "views": 208573,
+  "videos": 323,
+  "subs": 542,
+  "views": 208602,
   "channels": 7
  }
 }
