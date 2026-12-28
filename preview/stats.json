@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-28T05:34:41Z",
+ "updated": "2026-12-28T07:55:56Z",
  "channels": {
   "Knowledgeplanettv": {
    "name": "كوكب المعرفة TV",
    "id": "UC6cvyhrHNm2_EDdeuJQEXkA",
-   "videos": 62,
+   "videos": 63,
    "subs": 142,
    "views": 67007
   },
@@ -34,7 +34,7 @@
    "id": "UC54-1xqvfgbrVKiFEFGtJSg",
    "videos": 57,
    "subs": 7,
-   "views": 296
+   "views": 297
   },
   "oka-sha": {
    "name": "Okasha / محمد عكاشة",
@@ -46,15 +46,15 @@
   "BoslaMasr": {
    "name": "بوصلة الحياة",
    "id": "UCokMblr-4A56fWSB2GfZ9bA",
-   "videos": 22,
+   "videos": 23,
    "subs": 10,
    "views": 3986
   }
  },
  "totals": {
-  "videos": 331,
+  "videos": 333,
   "subs": 547,
-  "views": 212322,
+  "views": 212323,
   "channels": 7
  }
 }
