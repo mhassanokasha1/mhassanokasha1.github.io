@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T06:05:46Z",
+ "updated": "2026-12-29T07:47:17Z",
  "channels": {
   "Knowledgeplanettv": {
    "name": "كوكب المعرفة TV",
@@ -12,7 +12,7 @@
    "name": "معلومة دينية",
    "id": "UC3yd0se-5a8SiUwwY5Ueg-A",
    "videos": 73,
-   "subs": 135,
+   "subs": 137,
    "views": 38074
   },
   "AklaMasr": {
@@ -46,14 +46,14 @@
   "BoslaMasr": {
    "name": "بوصلة الحياة",
    "id": "UCokMblr-4A56fWSB2GfZ9bA",
-   "videos": 24,
+   "videos": 25,
    "subs": 10,
    "views": 4457
   }
  },
  "totals": {
-  "videos": 343,
-  "subs": 555,
+  "videos": 344,
+  "subs": 557,
   "views": 216869,
   "channels": 7
  }
