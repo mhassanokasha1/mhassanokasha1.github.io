@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-30T05:25:18Z",
+ "updated": "2026-12-30T07:41:09Z",
  "channels": {
   "Knowledgeplanettv": {
    "name": "كوكب المعرفة TV",
    "id": "UC6cvyhrHNm2_EDdeuJQEXkA",
-   "videos": 66,
+   "videos": 69,
    "subs": 143,
-   "views": 68863
+   "views": 69528
   },
   "IslamicInfoEg": {
    "name": "معلومة دينية",
@@ -19,7 +19,7 @@
    "name": "أكلة - Akla",
    "id": "UCNTK80XC2KAJSsCx2O9B5RA",
    "videos": 65,
-   "subs": 103,
+   "subs": 104,
    "views": 60808
   },
   "SahetkAwlan": {
@@ -46,15 +46,15 @@
   "BoslaMasr": {
    "name": "بوصلة الحياة",
    "id": "UCokMblr-4A56fWSB2GfZ9bA",
-   "videos": 26,
+   "videos": 27,
    "subs": 10,
    "views": 4828
   }
  },
  "totals": {
-  "videos": 351,
-  "subs": 565,
-  "views": 222418,
+  "videos": 355,
+  "subs": 566,
+  "views": 223083,
   "channels": 7
  }
 }
