@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T05:25:47Z",
+ "updated": "2027-01-01T07:43:02Z",
  "channels": {
   "Knowledgeplanettv": {
    "name": "كوكب المعرفة TV",
    "id": "UC6cvyhrHNm2_EDdeuJQEXkA",
-   "videos": 74,
+   "videos": 75,
    "subs": 152,
-   "views": 72276
+   "views": 73518
   },
   "IslamicInfoEg": {
    "name": "معلومة دينية",
@@ -20,7 +20,7 @@
    "id": "UCNTK80XC2KAJSsCx2O9B5RA",
    "videos": 69,
    "subs": 112,
-   "views": 67048
+   "views": 65835
   },
   "SahetkAwlan": {
    "name": "صحتك أولا",
@@ -46,15 +46,15 @@
   "BoslaMasr": {
    "name": "بوصلة الحياة",
    "id": "UCokMblr-4A56fWSB2GfZ9bA",
-   "videos": 30,
+   "videos": 31,
    "subs": 10,
-   "views": 5199
+   "views": 5262
   }
  },
  "totals": {
-  "videos": 376,
+  "videos": 378,
   "subs": 591,
-  "views": 235592,
+  "views": 235684,
   "channels": 7
  }
 }
